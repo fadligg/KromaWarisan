@@ -1,0 +1,20 @@
+# Exp-3 & 4: Conditional GAN / Pix2Pix (U-Net Generator + 70x70 PatchGAN Discriminator)
+experiment_name: exp3_unet_cgan
+
+model:
+  variant: unet_cgan
+  base_channels: 64
+  pretrained_encoder: true   # Generator uses ResNet34-UNet or Baseline U-Net; configurable
+
+training:
+  epochs: 40
+  batch_size: 16
+  lr: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  loss_type: cgan_l1
+  lambda_l1: 100.0
+  lambda_perceptual: 0.05
+  gan_mode: bce
+  checkpoint_dir: checkpoints/exp3_unet_cgan
+  output_dir: outputs/exp3_unet_cgan

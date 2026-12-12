@@ -1,0 +1,19 @@
+# Exp-2: Pretrained ResNet34-UNet with L1 + VGG16 Perceptual Loss
+experiment_name: exp2_resnet34_perceptual
+
+model:
+  variant: resnet34_unet
+  base_channels: 64
+  pretrained_encoder: true
+
+training:
+  epochs: 40
+  batch_size: 16
+  lr: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  loss_type: l1_perceptual
+  lambda_l1: 1.0
+  lambda_perceptual: 0.1
+  checkpoint_dir: checkpoints/exp2_resnet34_perceptual
+  output_dir: outputs/exp2_resnet34_perceptual

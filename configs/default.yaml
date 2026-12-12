@@ -1,0 +1,50 @@
+# Default configuration shared across KromaWarisan experiments
+project:
+  name: KromaWarisan
+  seed: 42
+
+data:
+  manifest_path: data/processed/manifest.csv
+  unpaired_dir: data/unpaired_heritage
+  image_size: 256
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+  num_workers: 2
+  pin_memory: true
+  augment:
+    horizontal_flip: true
+    random_crop: true
+    crop_scale_min: 0.85
+    # Domain gap mitigation for aged/historical photos (applied to L channel only during train)
+    domain_gap_aug: true
+    contrast_jitter: 0.15
+    grain_std: 0.03
+
+model:
+  variant: baseline_unet  # baseline_unet | resnet34_unet | unet_cgan
+  base_channels: 64
+  pretrained_encoder: true
+
+training:
+  epochs: 40
+  batch_size: 16
+  lr: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  amp: true
+  grad_clip: 1.0
+  loss_type: l1          # l1 | l2 | l1_perceptual | cgan_l1
+  lambda_l1: 100.0
+  lambda_perceptual: 0.1
+  gan_mode: bce          # bce | lsgan
+  save_every: 5
+  sample_every: 1
+  num_vis_samples: 6
+  checkpoint_dir: checkpoints
+  output_dir: outputs
+
+evaluation:
+  batch_size: 16
+  compute_lpips: true
+  compute_fid: true

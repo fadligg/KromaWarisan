@@ -1,0 +1,8 @@
+# Lightweight dependencies for Streamlit Community Cloud deployment (inference only)
+torch>=2.2.0
+torchvision>=0.17.0
+numpy>=1.26.0,<3.0.0
+pillow>=10.2.0
+scikit-image>=0.22.0
+PyYAML>=6.0.1
+streamlit>=1.35.0

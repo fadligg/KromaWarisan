@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Datasets & Artifacts (too large for Git)
+data/raw/
+data/processed/
+data/smoke/
+!data/.gitkeep
+outputs/
+logs/
+runs/
+
+# Checkpoints (too large for regular Git; use Google Drive / Git LFS / Release for .pth)
+checkpoints/**/*.pth
+checkpoints/**/*.pt
+checkpoints/*.pth
+checkpoints/*.pt
+!checkpoints/.gitkeep
+
+# Testing & Cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/

@@ -1,0 +1,10 @@
+[project]
+name = "kromawarisan"
+version = "0.1.0"
+description = "KromaWarisan: Historical Image Colorization using U-Net variants in CIE Lab"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

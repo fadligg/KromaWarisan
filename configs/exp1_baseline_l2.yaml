@@ -1,0 +1,17 @@
+# Exp-1 (Ablation): 4-Stage Symmetric Baseline U-Net with L2 Loss (shows sepia/blur tendency)
+experiment_name: exp1_baseline_l2
+
+model:
+  variant: baseline_unet
+  base_channels: 64
+  pretrained_encoder: false
+
+training:
+  epochs: 40
+  batch_size: 16
+  lr: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  loss_type: l2
+  checkpoint_dir: checkpoints/exp1_baseline_l2
+  output_dir: outputs/exp1_baseline_l2
