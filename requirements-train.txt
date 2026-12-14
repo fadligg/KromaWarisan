@@ -1,0 +1,9 @@
+# Full training and evaluation dependencies (Google Colab / Kaggle / Local GPU)
+-r requirements.txt
+opencv-python-headless>=4.9.0
+scipy>=1.11.0
+lpips>=0.1.4
+tqdm>=4.66.0
+matplotlib>=3.8.0
+pandas>=2.1.0
+pytest>=8.0.0

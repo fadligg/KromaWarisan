@@ -1,0 +1,58 @@
+[
+  {
+    "model": "Baseline_L2",
+    "checkpoint": "checkpoints/exp1_baseline_l2/model_best.pth",
+    "variant": "baseline_unet",
+    "num_images": 433,
+    "psnr": 25.99388902467323,
+    "ssim": 0.959571493552959,
+    "mae_ab": 6.689771798411363,
+    "mae_ab_norm": 0.052263842175088775,
+    "delta_e76": 10.698996112748603,
+    "delta_e2000": 8.147563663420996,
+    "lpips": 0.12686345903482504,
+    "fid": 34.511527861706796
+  },
+  {
+    "model": "Baseline_L1",
+    "checkpoint": "checkpoints/exp1_baseline_l1/model_best.pth",
+    "variant": "baseline_unet",
+    "num_images": 433,
+    "psnr": 26.216297950285767,
+    "ssim": 0.9606812599074207,
+    "mae_ab": 6.513118959464322,
+    "mae_ab_norm": 0.050883741870815014,
+    "delta_e76": 10.422250108410525,
+    "delta_e2000": 7.732460667850239,
+    "lpips": 0.12726878043152307,
+    "fid": 33.48912924185694
+  },
+  {
+    "model": "ResNet34_Perceptual",
+    "checkpoint": "checkpoints/exp2_resnet34_perceptual/model_best.pth",
+    "variant": "resnet34_unet",
+    "num_images": 433,
+    "psnr": 26.431549264480353,
+    "ssim": 0.9619137219413598,
+    "mae_ab": 6.451464632917497,
+    "mae_ab_norm": 0.05040206744466794,
+    "delta_e76": 10.29910465255896,
+    "delta_e2000": 7.61204421327516,
+    "lpips": 0.13149585494638247,
+    "fid": 33.75114497495947
+  },
+  {
+    "model": "UNet_cGAN",
+    "checkpoint": "checkpoints/exp3_unet_cgan/model_best.pth",
+    "variant": "unet_cgan",
+    "num_images": 433,
+    "psnr": 24.5964332768397,
+    "ssim": 0.9483355704961693,
+    "mae_ab": 7.697048458711655,
+    "mae_ab_norm": 0.060133191083684805,
+    "delta_e76": 12.299742613873912,
+    "delta_e2000": 9.46178891146706,
+    "lpips": 0.14375233371025833,
+    "fid": 33.94598483597068
+  }
+]

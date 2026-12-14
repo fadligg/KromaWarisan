@@ -14,6 +14,11 @@ env/
 .DS_Store
 Thumbs.db
 
+# Archives & large local bundles
+*.zip
+*.tar
+*.tar.gz
+
 # Datasets & Artifacts (too large for Git)
 data/raw/
 data/processed/

@@ -6,6 +6,7 @@ Kelompok Gambarlabui | Final Project Deep Learning TA 2026/2027
 from __future__ import annotations
 
 import base64
+import csv
 import io
 import tempfile
 from pathlib import Path
@@ -25,7 +26,7 @@ SAMPLES_DIR = ROOT_DIR / "assets" / "samples"
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
 MODEL_SLOTS = {
-    "Model 1 — Baseline U-Net (L1)": ("baseline_unet", CHECKPOINTS_DIR / "exp1_baseline_l1" / "model_best.pth"),
+    "Model 1 — Baseline U-Net (L1) ⭐ Rekomendasi": ("baseline_unet", CHECKPOINTS_DIR / "exp1_baseline_l1" / "model_best.pth"),
     "Model 1b — Baseline U-Net (L2)": ("baseline_unet", CHECKPOINTS_DIR / "exp1_baseline_l2" / "model_best.pth"),
     "Model 2 — ResNet34-UNet (+ Perceptual)": ("resnet34_unet", CHECKPOINTS_DIR / "exp2_resnet34_perceptual" / "model_best.pth"),
     "Model 3 — U-Net cGAN / Pix2Pix": ("unet_cgan", CHECKPOINTS_DIR / "exp3_unet_cgan" / "model_best.pth"),
@@ -94,13 +95,13 @@ def render_before_after_slider(before_img: Image.Image, after_img: Image.Image, 
     components.html(html, height=height + 20)
 
 
-@st.cache_resource(show_spinner="Memuat model colorization...")
+@st.cache_resource(max_entries=1, show_spinner="Memuat model colorization...")
 def _cached_load_checkpoint(ckpt_path_str: str) -> tuple[Any, dict[str, Any]]:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     return load_generator_from_checkpoint(ckpt_path_str, device=device)
 
 
-@st.cache_resource(show_spinner="Menyiapkan model preview...")
+@st.cache_resource(max_entries=1, show_spinner="Menyiapkan model preview...")
 def _cached_demo_model(variant: str) -> Any:
     return build_demo_model(variant=variant, base_channels=32)
 
@@ -130,7 +131,7 @@ def main() -> None:
 
     with st.sidebar:
         st.header("⚙️ Konfigurasi Model")
-        selected_label = st.selectbox("Pilih Varian Arsitektur", list(MODEL_SLOTS.keys()), index=2)
+        selected_label = st.selectbox("Pilih Varian Arsitektur", list(MODEL_SLOTS.keys()), index=0)
         default_variant, default_ckpt_path = MODEL_SLOTS[selected_label]
 
         uploaded_ckpt = st.file_uploader(
@@ -253,6 +254,25 @@ def main() -> None:
                 "Catatan: Warna yang dihasilkan merupakan estimasi berbasis Deep Learning (CIE Lab), "
                 "bukan jaminan representasi warna historis absolut."
             )
+
+    eval_csv = ROOT_DIR / "outputs" / "evaluation" / "comparison_metrics.csv"
+    if eval_csv.exists():
+        with st.expander("📊 Ringkasan Hasil Evaluasi 4 Model (433 Test Images Places365)"):
+            with eval_csv.open("r", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            if rows:
+                display_cols = ["model", "psnr", "ssim", "mae_ab", "delta_e2000", "lpips", "fid"]
+                table_data = [
+                    {
+                        col: (
+                            f"{float(r[col]):.4f}" if col in {"ssim", "lpips"} and r.get(col)
+                            else (f"{float(r[col]):.2f}" if col not in {"model"} and r.get(col) else r.get(col, ""))
+                        )
+                        for col in display_cols
+                    }
+                    for r in rows
+                ]
+                st.table(table_data)
 
 
 if __name__ == "__main__":
