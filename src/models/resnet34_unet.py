@@ -21,6 +21,7 @@ class ResNet34UNet(nn.Module):
         self,
         out_channels: int = 2,
         pretrained_encoder: bool = True,
+        freeze_encoder: bool = False,
     ) -> None:
         super().__init__()
         weights = ResNet34_Weights.IMAGENET1K_V1 if pretrained_encoder else None
@@ -53,6 +54,24 @@ class ResNet34UNet(nn.Module):
             nn.Conv2d(32, out_channels, kernel_size=1),
             nn.Tanh(),
         )
+
+        if freeze_encoder:
+            self.freeze_encoder()
+
+    def _encoder_modules(self) -> tuple[nn.Module, ...]:
+        return (self.enc0, self.enc1, self.enc2, self.enc3, self.enc4)
+
+    def freeze_encoder(self) -> None:
+        """Freeze pretrained ResNet34 encoder layers for warmup transfer learning."""
+        for mod in self._encoder_modules():
+            for param in mod.parameters():
+                param.requires_grad = False
+
+    def unfreeze_encoder(self) -> None:
+        """Unfreeze all ResNet34 encoder layers for end-to-end fine-tuning."""
+        for mod in self._encoder_modules():
+            for param in mod.parameters():
+                param.requires_grad = True
 
     def _prepare_encoder_input(self, l_norm: torch.Tensor) -> torch.Tensor:
         l_01 = (l_norm + 1.0) * 0.5

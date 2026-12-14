@@ -1,10 +1,17 @@
 """Unit tests for all 3 U-Net architectures, PatchGAN discriminator, and losses."""
 
+import pytest
 import torch
 
 from src.losses.gan_loss import GANLoss
 from src.losses.perceptual import VGG16PerceptualLoss
-from src.models import build_discriminator, build_generator
+from src.models import (
+    build_architecture_comparison_table,
+    build_discriminator,
+    build_generator,
+    count_parameters,
+    summarize_architecture,
+)
 
 
 def test_baseline_unet_forward_and_backward() -> None:
@@ -17,6 +24,14 @@ def test_baseline_unet_forward_and_backward() -> None:
     out.mean().backward()
 
 
+def test_baseline_unet_non_square_input() -> None:
+    cfg = {"model": {"variant": "baseline_unet", "base_channels": 16}}
+    model = build_generator(cfg)
+    x = torch.randn(1, 1, 130, 170)
+    out = model(x)
+    assert out.shape == (1, 2, 130, 170)
+
+
 def test_resnet34_unet_forward_and_backward() -> None:
     cfg = {"model": {"variant": "resnet34_unet", "pretrained_encoder": False}}
     model = build_generator(cfg)
@@ -27,11 +42,31 @@ def test_resnet34_unet_forward_and_backward() -> None:
     out.mean().backward()
 
 
+def test_resnet34_unet_freeze_and_unfreeze_encoder() -> None:
+    cfg = {
+        "model": {
+            "variant": "resnet34_unet",
+            "pretrained_encoder": False,
+            "freeze_encoder": True,
+        }
+    }
+    model = build_generator(cfg)
+    frozen_counts = count_parameters(model)
+    assert frozen_counts["frozen"] > 0
+    assert frozen_counts["trainable"] > 0
+
+    model.unfreeze_encoder()
+    unfrozen_counts = count_parameters(model)
+    assert unfrozen_counts["frozen"] == 0
+    assert unfrozen_counts["trainable"] == unfrozen_counts["total"]
+
+
 def test_patchgan_discriminator_and_gan_loss() -> None:
     cfg = {"model": {"variant": "unet_cgan", "base_channels": 16}}
     gen = build_generator(cfg)
     disc = build_discriminator(cfg)
-    gan_loss = GANLoss("bce")
+    gan_loss = GANLoss("bce", real_label=0.9, fake_label=0.0)
+    lsgan_loss = GANLoss("lsgan")
 
     l_in = torch.randn(2, 1, 256, 256)
     ab_gt = torch.randn(2, 2, 256, 256).tanh()
@@ -43,11 +78,13 @@ def test_patchgan_discriminator_and_gan_loss() -> None:
     assert logits_real.shape == logits_fake.shape
 
     loss_d = 0.5 * (gan_loss(logits_real, True) + gan_loss(logits_fake, False))
+    assert torch.isfinite(loss_d)
+    assert torch.isfinite(lsgan_loss(logits_real, True))
     loss_d.backward()
 
 
 def test_perceptual_loss_gradient_flow() -> None:
-    loss_fn = VGG16PerceptualLoss(pretrained=False)
+    loss_fn = VGG16PerceptualLoss(pretrained=False, layer_weights=(0.1, 0.2, 0.3, 0.4))
     l_clean = torch.zeros(2, 1, 64, 64)
     ab_pred = torch.zeros(2, 2, 64, 64, requires_grad=True)
     ab_gt = torch.full((2, 2, 64, 64), 0.25)
@@ -57,3 +94,17 @@ def test_perceptual_loss_gradient_flow() -> None:
     loss.backward()
     assert ab_pred.grad is not None
     assert torch.isfinite(ab_pred.grad).all()
+
+    with pytest.raises(ValueError):
+        VGG16PerceptualLoss(pretrained=False, layer_weights=(1.0, 2.0))
+
+
+def test_model_summary_and_comparison_table() -> None:
+    model = build_generator({"model": {"variant": "baseline_unet", "base_channels": 16}})
+    info = summarize_architecture("Test UNet", model)
+    assert info["total_params"] == info["trainable_params"] > 0
+    assert info["size_mb"] > 0
+
+    table = build_architecture_comparison_table(base_channels=16)
+    assert len(table) == 3
+    assert all(row["total_params"] > 0 for row in table)
