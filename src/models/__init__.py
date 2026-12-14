@@ -11,8 +11,31 @@ import torch.nn as nn
 from src.models.baseline_unet import BaselineUNet
 from src.models.patchgan import PatchGANDiscriminator
 from src.models.resnet34_unet import ResNet34UNet
+from src.models.summary import (
+    build_architecture_comparison_table,
+    count_parameters,
+    format_param_count,
+    model_size_mb,
+    summarize_architecture,
+)
 
 SUPPORTED_VARIANTS = ("baseline_unet", "resnet34_unet", "unet_cgan")
+
+__all__ = [
+    "BaselineUNet",
+    "PatchGANDiscriminator",
+    "ResNet34UNet",
+    "SUPPORTED_VARIANTS",
+    "build_architecture_comparison_table",
+    "build_discriminator",
+    "build_generator",
+    "count_parameters",
+    "format_param_count",
+    "init_weights_normal",
+    "load_generator_from_checkpoint",
+    "model_size_mb",
+    "summarize_architecture",
+]
 
 
 def init_weights_normal(module: nn.Module, std: float = 0.02) -> None:
@@ -33,6 +56,7 @@ def build_generator(cfg: dict[str, Any]) -> nn.Module:
     variant = model_cfg.get("variant", "baseline_unet")
     base_ch = int(model_cfg.get("base_channels", 64))
     pretrained = bool(model_cfg.get("pretrained_encoder", True))
+    freeze_enc = bool(model_cfg.get("freeze_encoder", False))
 
     if variant == "baseline_unet":
         model = BaselineUNet(in_channels=1, out_channels=2, base_channels=base_ch)
@@ -40,12 +64,20 @@ def build_generator(cfg: dict[str, Any]) -> nn.Module:
         return model
 
     if variant == "resnet34_unet":
-        return ResNet34UNet(out_channels=2, pretrained_encoder=pretrained)
+        return ResNet34UNet(
+            out_channels=2,
+            pretrained_encoder=pretrained,
+            freeze_encoder=freeze_enc,
+        )
 
     if variant == "unet_cgan":
         backbone = model_cfg.get("generator_backbone", "baseline_unet")
         if backbone == "resnet34_unet":
-            return ResNet34UNet(out_channels=2, pretrained_encoder=pretrained)
+            return ResNet34UNet(
+                out_channels=2,
+                pretrained_encoder=pretrained,
+                freeze_encoder=freeze_enc,
+            )
         model = BaselineUNet(in_channels=1, out_channels=2, base_channels=base_ch)
         model.apply(init_weights_normal)
         return model
