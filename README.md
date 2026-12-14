@@ -1,13 +1,42 @@
 # KromaWarisan — Historical Image Colorization
 
-**Pengembangan Model Deep Learning Berbasis U-Net untuk Image Colorization pada Dokumentasi Sejarah dalam Mendukung Digital Heritage Preservation**
+<p align="center">
+  <strong>Pengembangan Model Deep Learning Berbasis U-Net untuk Image Colorization pada Dokumentasi Sejarah dalam Mendukung Digital Heritage Preservation</strong>
+</p>
 
-Kelompok **Gambarlabui** — Final Project Deep Learning TA 2026/2027:
-- **Aldy Permana (1237050003)** — *Peran 1*: Studi literatur & pengumpulan dataset (`configs/places365_heritage_classes.txt`, `data/unpaired_heritage/`)
-- **Andi Muhammad Mughni (1237050041)** — *Peran 2*: Preprocessing & persiapan data (`src/data/prepare_places365.py`, `src/data/dataset.py`, `src/utils/color.py`)
-- **Daffa Najmudin Hanif (1237050114)** — *Peran 3*: Perancangan & implementasi U-Net (`src/models/`, `src/losses/`)
-- **Fadli Haidar Nugraha (1237050077)** — *Peran 4*: Training, pengujian & evaluasi (`src/train.py`, `src/evaluate.py`, `src/metrics/`, `notebooks/KromaWarisan_Colab_Pipeline.ipynb`)
-- **Fauzan Zianul Haq (1237050013)** — *Peran 5*: Integrasi sistem, visualisasi hasil, & dokumentasi laporan (`app.py`, `src/infer.py`, `outputs/evaluation/`, PPT & laporan final)
+<p align="center">
+  <img src="https://img.shields.io/badge/Deep%20Learning-Final%20Project-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Architecture-U--Net-orange?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Framework-PyTorch-red?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Interface-Streamlit-FF4B4B?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Platform-Google%20Colab-yellow?style=for-the-badge" />
+</p>
+
+<p align="center">
+  <em>Bringing Historical Memories Back to Life Through Deep Learning.</em>
+</p>
+
+---
+
+## Tim Pengembang
+
+**Kelompok Gambarlabui** — Final Project Deep Learning TA 2026/2027
+
+| No. | Nama | NIM | Tanggung Jawab |
+|:---:|---|:---:|---|
+| 1 | **Aldy Permana** | 1237050003 | Studi literatur & pengumpulan dataset |
+| 2 | **Andi Muhammad Mughni** | 1237050041 | Preprocessing & persiapan data |
+| 3 | **Daffa Najmudin Hanif** | 1237050114 | Perancangan & implementasi U-Net |
+| 4 | **Fadli Haidar Nugraha** | 1237050077 | Training, pengujian & evaluasi |
+| 5 | **Fauzan Zianul Haq** | 1237050013 | Integrasi sistem, visualisasi hasil & dokumentasi laporan |
+
+### Detail Pembagian Tugas
+
+- **Peran 1 — Aldy Permana:** Studi literatur & pengumpulan dataset (`configs/places365_heritage_classes.txt`, `data/unpaired_heritage/`)
+- **Peran 2 — Andi Muhammad Mughni:** Preprocessing & persiapan data (`src/data/prepare_places365.py`, `src/data/dataset.py`, `src/utils/color.py`)
+- **Peran 3 — Daffa Najmudin Hanif:** Perancangan & implementasi U-Net (`src/models/`, `src/losses/`)
+- **Peran 4 — Fadli Haidar Nugraha:** Training, pengujian & evaluasi (`src/train.py`, `src/evaluate.py`, `src/metrics/`, `notebooks/KromaWarisan_Colab_Pipeline.ipynb`)
+- **Peran 5 — Fauzan Zianul Haq:** Integrasi sistem, visualisasi hasil & dokumentasi laporan (`app.py`, `src/infer.py`, `outputs/evaluation/`, PPT & laporan final)
 
 ---
 
@@ -43,33 +72,96 @@ KromaWarisan/
 
 ---
 
-## Alur Eksekusi Utama di Google Colab (Direkomendasikan — Tanpa Beban Laptop Lokal)
+## Alur Eksekusi Utama di Google Colab
 
-Agar laptop lokal tetap ringan, seluruh download dataset, smoke test, training, dan evaluasi dijalankan di **Google Colab (GPU T4 16GB gratis)**:
+<p align="center">
+  <img src="https://img.shields.io/badge/Recommended-Google%20Colab%20GPU-yellow?style=flat-square&logo=googlecolab" />
+  <img src="https://img.shields.io/badge/GPU-T4%2016GB-green?style=flat-square" />
+  <img src="https://img.shields.io/badge/Execution-Cloud%20Based-blue?style=flat-square" />
+</p>
 
-1. **Upload folder `KromaWarisan/` ke Google Drive (`MyDrive/KromaWarisan`)** atau push ke GitHub lalu clone di Colab.
-2. Buka `notebooks/KromaWarisan_Colab_Pipeline.ipynb` di Google Colab dengan runtime **T4 GPU**.
-3. Jalankan cell secara berurutan:
-   - **Verifikasi awal (`!pytest -v`)**: memastikan seluruh arsitektur model, konversi CIE Lab, dan training loop berjalan tanpa error sebelum training panjang.
-   - **Kurasi Dataset Places365 (`val_256`)**: download arsip `val_256` ke disk sementara Colab (`/content/places_raw`) lalu menyalin subset terfilter (~4.000–4.900 gambar) ke `data/processed/` dengan split 80% Train / 10% Val / 10% Test (`manifest.csv`).
-   - **Minggu 13 (Exp-1 & Exp-2)**: training `Baseline U-Net (L1)`, `Baseline U-Net (L2)`, dan `ResNet34-UNet (+ VGG16 Perceptual)`.
-   - **Minggu 14 (Exp-3 & Evaluasi)**: training `U-Net cGAN (PatchGAN 70x70)` lalu jalankan `src.evaluate` untuk menghasilkan `outputs/evaluation/comparison_metrics.csv`, `paired_test_comparison.png`, dan `unpaired_heritage_comparison.png`.
-   - Jika sesi Colab terputus di tengah epoch, lanjutkan dengan `--resume checkpoints/<exp>/model_last.pth`.
+Agar laptop lokal tetap ringan, seluruh download dataset, smoke test, training, dan evaluasi dijalankan di **Google Colab (GPU T4 16GB gratis)**.
 
-> **Tip Data Uji Nyata:** Tambahkan 20–50 foto sejarah hitam-putih Public Domain (Wikimedia Commons / Europeana / Arsip Nusantara) ke folder `data/unpaired_heritage/` sebelum menjalankan evaluasi Minggu 14.
+### Tahapan Eksekusi
+
+**1. Persiapan Proyek**
+
+Upload folder `KromaWarisan/` ke Google Drive (`MyDrive/KromaWarisan`) atau push ke GitHub lalu clone di Colab.
+
+**2. Membuka Notebook**
+
+Buka `notebooks/KromaWarisan_Colab_Pipeline.ipynb` di Google Colab dengan runtime **T4 GPU**.
+
+**3. Menjalankan Pipeline**
+
+Jalankan cell secara berurutan:
+
+- **Verifikasi Awal (`!pytest -v`)**
+
+  Memastikan seluruh arsitektur model, konversi CIE Lab, dan training loop berjalan tanpa error sebelum training panjang.
+
+- **Kurasi Dataset Places365 (`val_256`)**
+
+  Download arsip `val_256` ke disk sementara Colab (`/content/places_raw`) lalu menyalin subset terfilter (~4.000–4.900 gambar) ke `data/processed/` dengan split 80% Train / 10% Val / 10% Test (`manifest.csv`).
+
+- **Minggu 13 (Exp-1 & Exp-2)**
+
+  Training `Baseline U-Net (L1)`, `Baseline U-Net (L2)`, dan `ResNet34-UNet (+ VGG16 Perceptual Loss)`.
+
+- **Minggu 14 (Exp-3 & Evaluasi)**
+
+  Training `U-Net cGAN (PatchGAN 70x70)` lalu jalankan `src.evaluate` untuk menghasilkan:
+  - `outputs/evaluation/comparison_metrics.csv`
+  - `outputs/evaluation/paired_test_comparison.png`
+  - `outputs/evaluation/unpaired_heritage_comparison.png`
+
+### Melanjutkan Training
+
+Jika sesi Colab terputus di tengah epoch, lanjutkan dengan:
+
+```bash
+--resume checkpoints/<exp>/model_last.pth
+```
+
+> [!TIP]
+> **Data Uji Nyata:** Tambahkan 20–50 foto sejarah hitam-putih Public Domain (Wikimedia Commons / Europeana / Arsip Nusantara) ke folder `data/unpaired_heritage/` sebelum menjalankan evaluasi Minggu 14.
 
 ---
 
-## Deployment Demo Web MVP (Minggu 15–16)
+## Deployment Demo Web MVP
+
+**Minggu 15–16**
+
+Aplikasi demo berbasis Streamlit menyediakan fitur **Before-After Slider** dan **Download** untuk menampilkan hasil proses pewarnaan gambar sejarah.
+
+### Langkah Deployment
 
 1. Push repo `KromaWarisan/` (termasuk bobot `model_best.pth` atau unggah langsung lewat sidebar).
 2. Deploy gratis ke **Streamlit Community Cloud** dengan file entrypoint `app.py` dan requirements `requirements-app.txt` (atau jalankan lokal dengan `streamlit run app.py` setelah model terlatih tersedia).
 
 ---
 
-## Konvensi Ruang Warna CIE Lab (Single Source of Truth)
+## Konvensi Ruang Warna CIE Lab
 
-Semua modul memakai normalisasi yang konsisten (`src/utils/color.py`):
-- `L` (`[0, 100]`) -> `L_norm = L / 50.0 - 1.0` dalam rentang `[-1, 1]`
-- `ab` (`[-128, 127]`) -> `ab_norm = ab / 128.0` dalam rentang `[-1, 1]`
-- Konversi diferensiabel `lab_tensors_to_rgb_torch` memastikan gradien dari **VGG16 Perceptual Loss** mengalir penuh ke generator.
+**Single Source of Truth — `src/utils/color.py`**
+
+Semua modul memakai normalisasi yang konsisten:
+
+| Komponen | Rentang Awal | Normalisasi | Rentang Hasil |
+|---|---|---|---|
+| **L** | `[0, 100]` | `L_norm = L / 50.0 - 1.0` | `[-1, 1]` |
+| **ab** | `[-128, 127]` | `ab_norm = ab / 128.0` | `[-1, 1]` |
+
+Konversi diferensiabel `lab_tensors_to_rgb_torch` memastikan gradien dari **VGG16 Perceptual Loss** mengalir penuh ke generator.
+
+---
+
+<p align="center">
+  <strong>KromaWarisan — Historical Image Colorization</strong>
+  <br/>
+  <em>Preserving the Past, Reimagining History.</em>
+  <br/><br/>
+  Developed with dedication by <strong>Gambarlabui</strong>
+  <br/>
+  Final Project Deep Learning TA 2026/2027
+</p>
