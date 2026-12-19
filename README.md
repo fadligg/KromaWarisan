@@ -43,7 +43,7 @@
 | No. | Nama | NIM | Tanggung Jawab |
 |:---:|---|:---:|---|
 | 1 | **Aldy Permana** | 1237050003 | Studi literatur & pengumpulan dataset |
-| 2 | **Andi Muhammad Mughni** | 1237050041 | Preprocessing & persiapan data |
+| 2 | **Andi Muhammad Mugni Pabilla** | 1237050041 | Preprocessing & persiapan data |
 | 3 | **Daffa Najmudin Hanif** | 1237050114 | Perancangan & implementasi U-Net |
 | 4 | **Fadli Haidar Nugraha** | 1237050077 | Training, pengujian & evaluasi |
 | 5 | **Fauzan Zianul Haq** | 1237050013 | Integrasi sistem, visualisasi hasil & dokumentasi laporan |
