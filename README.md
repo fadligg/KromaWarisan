@@ -16,6 +16,10 @@
   <em>Bringing Historical Memories Back to Life Through Deep Learning.</em>
 </p>
 
+<p align="center">
+  <a href="https://kromawarisan-gambarlabui.streamlit.app/"><strong>🚀 Live Demo — Streamlit Community Cloud</strong></a>
+</p>
+
 ---
 
 ## Daftar Isi
@@ -293,10 +297,12 @@ Seluruh download dataset, smoke test, training, dan evaluasi dijalankan di **Goo
 
 ## Deployment Demo Web MVP
 
+- **Live Demo (Streamlit Community Cloud):** https://kromawarisan-gambarlabui.streamlit.app/
+
 Aplikasi demo berbasis **Streamlit (`app.py`)** menyediakan pilihan varian model (`Baseline L1`, `Baseline L2`, `ResNet34-Perceptual`, `U-Net cGAN`), **Before-After Slider**, penyesuaian post-processing, serta tombol **Download** hasil pewarnaan.
 
 1. Pastikan bobot `checkpoints/*/model_best.pth` tersedia (sudah disertakan di repo ini).
-2. Deploy ke **Streamlit Community Cloud** dengan entrypoint `app.py` dan requirements `requirements-app.txt`, atau jalankan lokal:
+2. Entrypoint **Streamlit Community Cloud** menggunakan `app.py` dengan `requirements-app.txt`, atau jalankan lokal:
    ```bash
    pip install -r requirements-app.txt
    streamlit run app.py
