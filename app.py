@@ -402,7 +402,7 @@ def render_before_after_slider(before_img: Image.Image, after_img: Image.Image, 
               style="position:absolute; bottom:12px; left:50%; transform:translateX(-50%);
                      background:rgba(14,17,22,0.78); border:1px solid rgba(212,163,89,0.35);
                      color:#F3D19B; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:600;">
-          50%
+          After 50%
         </span>
         <input id="ba-range" type="range" min="0" max="100" value="50" aria-label="Before after comparison slider"
                style="position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0;" />
@@ -425,10 +425,11 @@ def render_before_after_slider(before_img: Image.Image, after_img: Image.Image, 
       window.addEventListener('resize', syncWidth);
       new ResizeObserver(syncWidth).observe(wrap.parentElement);
       rng.addEventListener('input', (e) => {{
-        const val = e.target.value;
+        const val = Number(e.target.value);
+        const afterPct = 100 - val;
         wrap.style.width = val + '%';
         div.style.left = val + '%';
-        pct.textContent = val + '%';
+        pct.textContent = `After ${{afterPct}}%`;
       }});
     </script>
     """
